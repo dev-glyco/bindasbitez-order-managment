@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,8 +11,17 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><span class="brand-mark">B</span><div><strong>BINDASS BITEZ</strong><small>ORDER MANAGEMENT</small></div></div>
-    <div class="top-meta"><span id="businessDateLabel"></span><span class="storage-pill"><i></i> Saved on this device</span></div>
+    <div class="brand">
+      <span class="brand-mark">B</span>
+      <div>
+        <strong>BINDASS BITEZ</strong>
+        <small>ORDER MANAGEMENT</small>
+      </div>
+    </div>
+    <div class="top-meta">
+      <span id="businessDateLabel"></span>
+      <span class="storage-pill"><i></i> Saved on this device</span>
+    </div>
   </header>
 
   <nav class="main-nav" aria-label="Main navigation">
@@ -22,97 +32,427 @@
   </nav>
 
   <main class="app-shell">
+
+    <!-- NEW ORDER -->
     <section id="view-entry" class="view active">
-      <div class="section-heading"><div><p class="eyebrow">POINT OF SALE</p><h1>Take an order</h1><p class="muted">Add items, confirm payment and save the order.</p></div><button class="btn btn-dark" id="openQueueBtn">View live queue <span id="queueCount" class="count-badge">0</span></button></div>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">POINT OF SALE</p>
+          <h1>Take an order</h1>
+          <p class="muted">Add items, confirm payment and save the order.</p>
+        </div>
+        <button class="btn btn-dark" id="openQueueBtn">
+          View live queue <span id="queueCount" class="count-badge">0</span>
+        </button>
+      </div>
+
       <div class="entry-layout">
         <div class="panel order-panel">
+
           <div class="form-grid two">
-            <label>Business date <input type="date" id="orderDate"></label>
-            <label>Staff member <select id="orderStaff"></select></label>
+            <label>
+              Business date
+              <input type="date" id="orderDate">
+            </label>
           </div>
-          <div class="items-heading"><h2>Order items</h2><span class="muted" id="itemCount">0 items</span></div>
+
+          <div class="items-heading">
+            <h2>Order items</h2>
+            <span class="muted" id="itemCount">0 items</span>
+          </div>
+
+          <!-- Item selection UI will be enhanced through CSS and JavaScript -->
           <div id="orderItems"></div>
-          <button class="btn btn-outline add-item" id="addItemBtn">＋ Add another item</button>
+
+          <button class="btn btn-outline add-item" id="addItemBtn">
+            ＋ Add another item
+          </button>
+
           <div class="payment-block">
             <h2>Payment</h2>
+
             <div class="form-grid two">
-              <label>Payment method <select id="paymentMode"><option>Cash</option><option>UPI</option><option>Split</option></select></label>
-              <div class="payment-total"><span>Grand total</span><strong id="grandTotal">₹0.00</strong></div>
+              <label>
+                Payment method
+                <select id="paymentMode">
+                  <option>Cash</option>
+                  <option>UPI</option>
+                  <option>Split</option>
+                </select>
+              </label>
+
+              <div class="payment-total">
+                <span>Grand total</span>
+                <strong id="grandTotal">₹0.00</strong>
+              </div>
             </div>
+
             <div id="splitFields" class="form-grid two hidden">
-              <label>Cash amount (₹)<input type="number" id="cashAmount" min="0" step="0.01" value="0"></label>
-              <label>UPI amount (₹)<input type="number" id="upiAmount" min="0" step="0.01" value="0"></label>
+              <label>
+                Cash amount (₹)
+                <input type="number" id="cashAmount" min="0" step="0.01" value="0">
+              </label>
+              <label>
+                UPI amount (₹)
+                <input type="number" id="upiAmount" min="0" step="0.01" value="0">
+              </label>
             </div>
-            <div id="paymentHint" class="hint">Payment amount will match the order total.</div>
+
+            <div id="paymentHint" class="hint">
+              Payment amount will match the order total.
+            </div>
           </div>
-          <div class="form-actions"><button class="btn btn-primary btn-large" id="saveOrderBtn">SAVE ORDER</button><button class="btn btn-ghost" id="clearOrderBtn">Clear form</button></div>
-          <div id="editModeNotice" class="edit-notice hidden">Editing <strong id="editingToken"></strong>. Saving will update this order, not create a new token. <button id="cancelEditBtn" class="text-btn">Cancel edit</button></div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary btn-large" id="saveOrderBtn">
+              SAVE ORDER
+            </button>
+            <button class="btn btn-ghost" id="clearOrderBtn">
+              Clear form
+            </button>
+          </div>
+
+          <div id="editModeNotice" class="edit-notice hidden">
+            Editing <strong id="editingToken"></strong>.
+            Saving will update this order, not create a new token.
+            <button id="cancelEditBtn" class="text-btn">Cancel edit</button>
+          </div>
         </div>
+
+        <!-- LIVE QUEUE -->
         <aside class="queue-panel panel">
-          <div class="panel-title"><div><p class="eyebrow">KITCHEN / COUNTER</p><h2>Live order queue</h2></div><button class="icon-btn" id="expandQueueBtn" aria-label="Expand queue">⤢</button></div>
-          <div class="queue-legend"><span class="dot blue"></span> New <span class="dot amber"></span> Preparing <span class="dot green"></span> Ready</div>
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">KITCHEN / COUNTER</p>
+              <h2>Live order queue</h2>
+            </div>
+            <button class="icon-btn" id="expandQueueBtn" aria-label="Expand queue">
+              ⤢
+            </button>
+          </div>
+
+          <div class="queue-legend">
+            <span class="dot blue"></span> New
+            <span class="dot amber"></span> Preparing
+            <span class="dot green"></span> Ready
+          </div>
+
           <div id="compactQueue" class="compact-queue"></div>
-          <button class="btn btn-outline full-width" id="expandQueueBtn2">Expand queue</button>
-          <p class="tiny muted">Queue updates immediately when an order is saved or its status changes.</p>
+
+          <button class="btn btn-outline full-width" id="expandQueueBtn2">
+            Expand queue
+          </button>
+
+          <p class="tiny muted">
+            Queue updates immediately when an order is saved or its status changes.
+          </p>
         </aside>
       </div>
     </section>
 
+    <!-- ORDER HISTORY -->
     <section id="view-history" class="view">
-      <div class="section-heading"><div><p class="eyebrow">RECORDS</p><h1>Order history</h1><p class="muted">Find orders, inspect details and manage status.</p></div><button class="btn btn-outline" id="exportCsvBtn">↓ Export CSV</button></div>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">RECORDS</p>
+          <h1>Order history</h1>
+          <p class="muted">Find orders, inspect details and manage status.</p>
+        </div>
+        <button class="btn btn-outline" id="exportCsvBtn">
+          ↓ Export CSV
+        </button>
+      </div>
+
       <div class="panel">
         <div class="filters">
-          <label>Search token<input id="searchToken" type="search" placeholder="e.g. BZ-024"></label>
-          <label>Business date<input id="filterDate" type="date"></label>
-          <label>Status<select id="filterStatus"><option value="">All statuses</option><option>New</option><option>Preparing</option><option>Ready</option><option>Delivered</option><option>Cancelled</option></select></label>
-          <button class="btn btn-ghost" id="clearFiltersBtn">Clear filters</button>
+          <label>
+            Search token
+            <input id="searchToken" type="search" placeholder="e.g. BZ-024">
+          </label>
+
+          <label>
+            Business date
+            <input id="filterDate" type="date">
+          </label>
+
+          <label>
+            Status
+            <select id="filterStatus">
+              <option value="">All statuses</option>
+              <option>New</option>
+              <option>Preparing</option>
+              <option>Ready</option>
+              <option>Delivered</option>
+              <option>Cancelled</option>
+            </select>
+          </label>
+
+          <button class="btn btn-ghost" id="clearFiltersBtn">
+            Clear filters
+          </button>
         </div>
-        <div class="table-wrap"><table><thead><tr><th>Date / Time</th><th>Token</th><th>Staff</th><th>Items</th><th>Qty</th><th>Total</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead><tbody id="historyBody"></tbody></table></div>
-        <div id="historyEmpty" class="empty-state hidden">No orders match these filters.</div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date / Time</th>
+                <th>Token</th>
+                <th>Items</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+
+        <div id="historyEmpty" class="empty-state hidden">
+          No orders match these filters.
+        </div>
       </div>
     </section>
 
+    <!-- DAILY ANALYSIS -->
     <section id="view-analysis" class="view">
-      <div class="section-heading"><div><p class="eyebrow">PERFORMANCE</p><h1>Daily analysis</h1><p class="muted">Sales and order trends, excluding cancelled orders.</p></div><button class="btn btn-dark" id="openClosingBtn">Daily closing summary</button></div>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PERFORMANCE</p>
+          <h1>Daily analysis</h1>
+          <p class="muted">Sales and order trends, excluding cancelled orders.</p>
+        </div>
+        <button class="btn btn-dark" id="openClosingBtn">
+          Daily closing summary
+        </button>
+      </div>
+
       <div class="panel date-range">
-        <label>From <input type="date" id="analysisFrom"></label><label>To <input type="date" id="analysisTo"></label><button class="btn btn-outline" id="applyAnalysisBtn">Apply range</button>
+        <label>From <input type="date" id="analysisFrom"></label>
+        <label>To <input type="date" id="analysisTo"></label>
+        <button class="btn btn-outline" id="applyAnalysisBtn">
+          Apply range
+        </button>
       </div>
+
       <div class="metric-grid">
-        <div class="metric-card"><span>Total orders</span><strong id="metricOrders">0</strong></div>
-        <div class="metric-card"><span>Total revenue</span><strong id="metricRevenue">₹0</strong></div>
-        <div class="metric-card"><span>Items sold</span><strong id="metricItems">0</strong></div>
-        <div class="metric-card"><span>Average order value</span><strong id="metricAov">₹0</strong></div>
+        <div class="metric-card">
+          <span>Total orders</span>
+          <strong id="metricOrders">0</strong>
+        </div>
+        <div class="metric-card">
+          <span>Total revenue</span>
+          <strong id="metricRevenue">₹0</strong>
+        </div>
+        <div class="metric-card">
+          <span>Items sold</span>
+          <strong id="metricItems">0</strong>
+        </div>
+        <div class="metric-card">
+          <span>Average order value</span>
+          <strong id="metricAov">₹0</strong>
+        </div>
       </div>
+
       <div class="chart-grid">
-        <div class="panel chart-panel"><h2>Daily revenue trend</h2><canvas id="revenueChart"></canvas></div>
-        <div class="panel chart-panel"><h2>Daily orders trend</h2><canvas id="ordersChart"></canvas></div>
+        <div class="panel chart-panel">
+          <h2>Daily revenue trend</h2>
+          <canvas id="revenueChart"></canvas>
+        </div>
+        <div class="panel chart-panel">
+          <h2>Daily orders trend</h2>
+          <canvas id="ordersChart"></canvas>
+        </div>
       </div>
-      <div class="panel"><h2>Daily breakdown</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Orders</th><th>Items sold</th><th>Revenue</th><th>Cash</th><th>UPI</th><th>Average order value</th></tr></thead><tbody id="dailyBody"></tbody></table></div></div>
-      <div class="panel closing-entry"><div><h2>Business-day closing</h2><p class="muted">Review and save a snapshot of a business day's performance.</p></div><button class="btn btn-primary" id="openClosingBtn2">Review closing</button></div>
+
+      <div class="panel">
+        <h2>Daily breakdown</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Orders</th>
+                <th>Items sold</th>
+                <th>Revenue</th>
+                <th>Cash</th>
+                <th>UPI</th>
+                <th>Average order value</th>
+              </tr>
+            </thead>
+            <tbody id="dailyBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel closing-entry">
+        <div>
+          <h2>Business-day closing</h2>
+          <p class="muted">
+            Review and save a snapshot of a business day's performance.
+          </p>
+        </div>
+        <button class="btn btn-primary" id="openClosingBtn2">
+          Review closing
+        </button>
+      </div>
     </section>
 
+    <!-- MENU & SETTINGS -->
     <section id="view-menu" class="view">
-      <div class="section-heading"><div><p class="eyebrow">CONFIGURATION</p><h1>Menu & settings</h1><p class="muted">Manage prices, staff and business-day cutoff.</p></div></div>
-      <div class="settings-grid">
-        <div class="panel"><h2>Menu items & prices</h2><div id="menuEditor"></div><button class="btn btn-outline" id="addMenuBtn">＋ Add menu item</button><p class="tiny muted">Removing a menu item only removes it from future order entry. Historical order lines remain unchanged.</p></div>
-        <div class="panel"><h2>Staff members</h2><div id="staffEditor"></div><button class="btn btn-outline" id="addStaffBtn">＋ Add staff member</button><p class="tiny muted">Inactive staff are retained on historical orders but hidden from new orders.</p></div>
-        <div class="panel settings-card"><h2>Business settings</h2><label>Business-day closing time<input type="time" id="cutoffTime" value="00:00"></label><p class="hint">Orders before this time belong to the previous business date. Default is midnight. Change this to match the stall's actual closing cycle.</p><button class="btn btn-primary" id="saveSettingsBtn">Save settings</button></div>
-        <div class="panel settings-card"><h2>Backup & restore</h2><p class="muted">Export all orders, menu, staff, settings and closing snapshots.</p><div class="stack-actions"><button class="btn btn-outline" id="exportJsonBtn">↓ Export complete backup</button><label class="btn btn-outline file-label">↑ Import backup<input type="file" id="importJsonInput" accept="application/json,.json"></label></div><p class="tiny muted">Import replaces current application data after validation. Export a backup first.</p></div>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CONFIGURATION</p>
+          <h1>Menu & settings</h1>
+          <p class="muted">Manage menu prices and business-day settings.</p>
+        </div>
       </div>
-      <div class="notice"><strong>Device limitation:</strong> Data is stored in this browser on this device. It does not automatically sync to other tablets or computers. Export JSON backups regularly.</div>
+
+      <div class="settings-grid">
+
+        <div class="panel">
+          <h2>Menu items & prices</h2>
+          <div id="menuEditor"></div>
+          <button class="btn btn-outline" id="addMenuBtn">
+            ＋ Add menu item
+          </button>
+          <p class="tiny muted">
+            Removing a menu item only removes it from future order entry.
+            Historical order lines remain unchanged.
+          </p>
+        </div>
+
+        <div class="panel settings-card">
+          <h2>Business settings</h2>
+          <label>
+            Business-day closing time
+            <input type="time" id="cutoffTime" value="00:00">
+          </label>
+          <p class="hint">
+            Orders before this time belong to the previous business date.
+            Default is midnight. Change this to match the stall's actual closing cycle.
+          </p>
+          <button class="btn btn-primary" id="saveSettingsBtn">
+            Save settings
+          </button>
+        </div>
+
+        <div class="panel settings-card">
+          <h2>Backup & restore</h2>
+          <p class="muted">
+            Export all orders, menu, settings and closing snapshots.
+          </p>
+          <div class="stack-actions">
+            <button class="btn btn-outline" id="exportJsonBtn">
+              ↓ Export complete backup
+            </button>
+            <label class="btn btn-outline file-label">
+              ↑ Import backup
+              <input type="file" id="importJsonInput" accept="application/json,.json">
+            </label>
+          </div>
+          <p class="tiny muted">
+            Import replaces current application data after validation.
+            Export a backup first.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="notice">
+        <strong>Device limitation:</strong>
+        Data is stored in this browser on this device.
+        It does not automatically sync to other tablets or computers.
+        Export JSON backups regularly.
+      </div>
     </section>
+
   </main>
 
-  <div id="queueModal" class="modal hidden"><div class="modal-card modal-wide"><div class="modal-head"><div><p class="eyebrow">KITCHEN / COUNTER</p><h2>Live order queue</h2></div><button class="icon-btn" data-close="queueModal">✕</button></div><div id="expandedQueue" class="queue-columns"></div></div></div>
+  <!-- LIVE QUEUE MODAL -->
+  <div id="queueModal" class="modal hidden">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">KITCHEN / COUNTER</p>
+          <h2>Live order queue</h2>
+        </div>
+        <button class="icon-btn" data-close="queueModal">✕</button>
+      </div>
+      <div id="expandedQueue" class="queue-columns"></div>
+    </div>
+  </div>
 
-  <div id="orderModal" class="modal hidden"><div class="modal-card"><div class="modal-head"><h2 id="orderModalTitle">Order details</h2><button class="icon-btn" data-close="orderModal">✕</button></div><div id="orderModalContent"></div></div></div>
+  <!-- ORDER DETAILS MODAL -->
+  <div id="orderModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="orderModalTitle">Order details</h2>
+        <button class="icon-btn" data-close="orderModal">✕</button>
+      </div>
+      <div id="orderModalContent"></div>
+    </div>
+  </div>
 
-  <div id="closingModal" class="modal hidden"><div class="modal-card modal-wide"><div class="modal-head"><div><p class="eyebrow">END OF BUSINESS DAY</p><h2>Daily closing summary</h2></div><button class="icon-btn" data-close="closingModal">✕</button></div><div class="closing-controls"><label>Business date<input type="date" id="closingDate"></label><button class="btn btn-outline" id="refreshClosingBtn">Refresh summary</button></div><div id="closingContent"></div><div class="modal-actions"><button class="btn btn-outline" id="exportClosingBtn">Export summary CSV</button><button class="btn btn-primary" id="saveClosingBtn">Save closing snapshot</button></div></div></div>
+  <!-- DAILY CLOSING MODAL -->
+  <div id="closingModal" class="modal hidden">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">END OF BUSINESS DAY</p>
+          <h2>Daily closing summary</h2>
+        </div>
+        <button class="icon-btn" data-close="closingModal">✕</button>
+      </div>
 
-  <div id="successModal" class="modal hidden"><div class="modal-card success-card"><div class="success-icon">✓</div><p class="eyebrow">ORDER SAVED</p><h2 id="successToken">BZ-001</h2><strong id="successTotal">₹0.00</strong><p id="successMessage" class="muted">Order saved successfully.</p><button class="btn btn-primary full-width" id="successDoneBtn">Done – next customer</button></div></div>
+      <div class="closing-controls">
+        <label>
+          Business date
+          <input type="date" id="closingDate">
+        </label>
+        <button class="btn btn-outline" id="refreshClosingBtn">
+          Refresh summary
+        </button>
+      </div>
+
+      <div id="closingContent"></div>
+
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="exportClosingBtn">
+          Export summary CSV
+        </button>
+        <button class="btn btn-primary" id="saveClosingBtn">
+          Save closing snapshot
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER SUCCESS MODAL -->
+  <div id="successModal" class="modal hidden">
+    <div class="modal-card success-card">
+      <div class="success-icon">✓</div>
+      <p class="eyebrow">ORDER SAVED</p>
+      <h2 id="successToken">BZ-001</h2>
+      <strong id="successTotal">₹0.00</strong>
+      <p id="successMessage" class="muted">
+        Order saved successfully.
+      </p>
+      <button class="btn btn-primary full-width" id="successDoneBtn">
+        Done – next customer
+      </button>
+    </div>
+  </div>
 
   <div id="toast" class="toast" role="status"></div>
-  <footer><span>BINDASS BITEZ · Order Management</span><span>Local device storage · Back up regularly</span></footer>
+
+  <footer>
+    <span>BINDASS BITEZ · Order Management</span>
+    <span>Local device storage · Back up regularly</span>
+  </footer>
+
   <script src="app.js"></script>
 </body>
 </html>
